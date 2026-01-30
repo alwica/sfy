@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SignalR Detection Viewer</title>
+
+    <!-- SignalR client (UMD) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 16px; }
+      .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      input { padding: 8px; min-width: 260px; }
+      button { padding: 8px 12px; cursor: pointer; }
+      .pill { padding: 2px 8px; border-radius: 999px; font-size: 12px; border: 1px solid #ccc; }
+      .ok { color: #0a7; border-color: #0a7; }
+      .bad { color: #c33; border-color: #c33; }
+      #log { margin-top: 12px; padding: 12px; border: 1px solid #ddd; border-radius: 10px; height: 65vh; overflow: auto; background: #fafafa; }
+      pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+      .item { padding: 10px; border-bottom: 1px dashed #ddd; }
+      .meta { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+      .ts { opacity: .75; font-size: 12px; }
+    </style>
+  </head>
+
+  <body>
+    <h2>SignalR Detection Viewer</h2>
+
+    <div class="row">
+      <label>
+        API url:
+        <input id="apiUrl" value="https://api.lizardear.com" />
+      </label>
+
+      <label>
+        Token:
+        <input id="token" placeholder="JWT (uden 'Bearer ')" />
+      </label>
+
+      <button id="btnConnect">Connect</button>
+      <button id="btnDisconnect" disabled>Disconnect</button>
+
+      <span id="status" class="pill bad">Disconnected</span>
+    </div>
+
+    <div id="log"></div>
+
+    <!-- JS logic -->
+    <script src="./detection.service.js"></script>
+  </body>
+</html>
